@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}Idiomas - Lengua Maya{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Idiomas Mayas</h1>
+    
+    <div class="idiomas">
+        {% for idioma in idiomas %}
+        <div class="idioma-card">
+            <h2>{{ idioma.nombre }}</h2>
+            <p>{{ idioma.descripcion }}</p>
+            <p><strong>Hablantes:</strong> {{ idioma.hablantes_estimados }}</p>
+            <p><strong>Regiones:</strong> {{ idioma.regiones }}</p>
+            <a href="{% url 'lengua:detalle_idioma' idioma.id %}">Ver palabras</a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

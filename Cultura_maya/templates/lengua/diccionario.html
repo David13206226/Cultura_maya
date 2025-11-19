@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}Diccionario - Lengua Maya{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Diccionario Maya</h1>
+    
+    <div class="palabras">
+        {% for palabra in palabras %}
+        <div class="palabra-card">
+            <h3>{{ palabra.palabra_maya }}</h3>
+            <p><strong>Significado:</strong> {{ palabra.significado }}</p>
+            <p><strong>Traducción:</strong> {{ palabra.traduccion }}</p>
+            <p><strong>Idioma:</strong> {{ palabra.idioma.nombre }}</p>
+            <p><strong>Categoría:</strong> {{ palabra.get_categoria_display }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

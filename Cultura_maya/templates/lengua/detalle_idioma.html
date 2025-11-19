@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ idioma.nombre }} - Lengua Maya{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>{{ idioma.nombre }}</h1>
+    <p>{{ idioma.descripcion }}</p>
+    
+    <h2>Palabras</h2>
+    <div class="palabras">
+        {% for palabra in palabras %}
+        <div class="palabra-card">
+            <h3>{{ palabra.palabra_maya }}</h3>
+            <p><strong>Significado:</strong> {{ palabra.significado }}</p>
+            <p><strong>Traducción:</strong> {{ palabra.traduccion }}</p>
+            {% if palabra.pronunciacion %}
+            <p><strong>Pronunciación:</strong> {{ palabra.pronunciacion }}</p>
+            {% endif %}
+            <p><strong>Categoría:</strong> {{ palabra.get_categoria_display }}</p>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <a href="{% url 'lengua:idiomas' %}">Volver a Idiomas</a>
+</div>
+{% endblock %}

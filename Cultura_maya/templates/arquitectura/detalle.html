@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ estructura.nombre }} - Arquitectura{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>{{ estructura.nombre }}</h1>
+    
+    <div class="estructura-detalle">
+        <p><strong>Tipo:</strong> {{ estructura.get_tipo_display }}</p>
+        <p><strong>Ubicación:</strong> {{ estructura.ubicacion }}</p>
+        <p><strong>Fecha de Construcción:</strong> {{ estructura.fecha_construccion }}</p>
+        {% if estructura.altura %}
+        <p><strong>Altura:</strong> {{ estructura.altura }} m</p>
+        {% endif %}
+        {% if estructura.materiales %}
+        <p><strong>Materiales:</strong> {{ estructura.materiales }}</p>
+        {% endif %}
+        
+        <h2>Descripción</h2>
+        <p>{{ estructura.descripcion }}</p>
+        
+        <h2>Características</h2>
+        <div class="caracteristicas">
+            {% for caracteristica in caracteristicas %}
+            <div class="caracteristica-card">
+                <h3>{{ caracteristica.nombre }}</h3>
+                <p>{{ caracteristica.descripcion }}</p>
+            </div>
+            {% empty %}
+            <p>No hay características registradas.</p>
+            {% endfor %}
+        </div>
+    </div>
+    
+    <a href="{% url 'arquitectura:lista' %}">Volver a Arquitectura</a>
+</div>
+{% endblock %}

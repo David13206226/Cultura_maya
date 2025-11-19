@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Inicio - Cultura Maya{% endblock %}
+
+{% block content %}
+<div class="container">
+    <section class="hero">
+        <h1>Bienvenido a la Cultura Maya</h1>
+        <p>Explora la rica historia, lenguas, arquitectura y mitología del pueblo maya.</p>
+    </section>
+
+    <section class="articulos">
+        <h2>Artículos Destacados</h2>
+        <div class="articulos-grid">
+            {% for articulo in articulos %}
+            <div class="articulo-card">
+                <h3>{{ articulo.titulo }}</h3>
+                <p>{{ articulo.contenido|truncatewords:20 }}</p>
+                <small>{{ articulo.fecha_creacion|date:"d/m/Y" }}</small>
+            </div>
+            {% empty %}
+            <p>No hay artículos disponibles.</p>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+{% endblock %}

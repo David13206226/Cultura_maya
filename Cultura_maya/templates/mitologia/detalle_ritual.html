@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ ritual.nombre }} - Rituales{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>{{ ritual.nombre }}</h1>
+    
+    <h2>Propósito</h2>
+    <p>{{ ritual.proposito }}</p>
+    
+    <h2>Celebración</h2>
+    <p>{{ ritual.celebracion }}</p>
+    
+    {% if ritual.practicas %}
+    <h2>Prácticas</h2>
+    <p>{{ ritual.practicas }}</p>
+    {% endif %}
+    
+    <h2>Deidades Honradas</h2>
+    <ul>
+        {% for deidad in ritual.deidades_honradas.all %}
+        <li><a href="{% url 'mitologia:detalle_deidad' deidad.id %}">{{ deidad.nombre }}</a></li>
+        {% endfor %}
+    </ul>
+    
+    <a href="{% url 'mitologia:rituales' %}">Volver a Rituales</a>
+</div>
+{% endblock %}

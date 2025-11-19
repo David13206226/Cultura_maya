@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}Historia - Cultura Maya{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Historia de la Cultura Maya</h1>
+    
+    <div class="periodos">
+        {% for periodo in periodos %}
+        <div class="periodo-card">
+            <h2>{{ periodo.get_nombre_display }}</h2>
+            <p><strong>Período:</strong> {{ periodo.fecha_inicio }} - {{ periodo.fecha_fin }}</p>
+            <p>{{ periodo.descripcion }}</p>
+            <a href="{% url 'historia:detalle' periodo.id %}">Ver eventos</a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

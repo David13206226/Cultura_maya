@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}Rituales - Mitología Maya{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Rituales Mayas</h1>
+    
+    <div class="rituales">
+        {% for ritual in rituales %}
+        <div class="ritual-card">
+            <h2>{{ ritual.nombre }}</h2>
+            <p><strong>Propósito:</strong> {{ ritual.proposito }}</p>
+            <p><strong>Celebración:</strong> {{ ritual.celebracion }}</p>
+            <a href="{% url 'mitologia:detalle_ritual' ritual.id %}">Ver detalles</a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ periodo.get_nombre_display }} - Historia{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>{{ periodo.get_nombre_display }}</h1>
+    <p>{{ periodo.descripcion }}</p>
+    
+    <h2>Eventos Históricos</h2>
+    <div class="eventos">
+        {% for evento in eventos %}
+        <div class="evento-card">
+            <h3>{{ evento.titulo }}</h3>
+            <p><strong>Año:</strong> {{ evento.fecha }}</p>
+            <p><strong>Ubicación:</strong> {{ evento.ubicacion }}</p>
+            <p>{{ evento.descripcion }}</p>
+        </div>
+        {% empty %}
+        <p>No hay eventos registrados para este período.</p>
+        {% endfor %}
+    </div>
+    
+    <a href="{% url 'historia:lista' %}">Volver a Períodos</a>
+</div>
+{% endblock %}

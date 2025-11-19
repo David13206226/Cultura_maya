@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ deidad.nombre }} - Mitología{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>{{ deidad.nombre }}</h1>
+    {% if deidad.nombre_alternativo %}
+    <p><strong>Nombre alternativo:</strong> {{ deidad.nombre_alternativo }}</p>
+    {% endif %}
+    
+    <h2>Dominio</h2>
+    <p>{{ deidad.dominio }}</p>
+    
+    <h2>Descripción</h2>
+    <p>{{ deidad.descripcion }}</p>
+    
+    {% if deidad.iconografia %}
+    <h2>Iconografía</h2>
+    <p>{{ deidad.iconografia }}</p>
+    {% endif %}
+    
+    <h2>Mitos Relacionados</h2>
+    <div class="mitos">
+        {% for mito in mitos %}
+        <div class="mito-card">
+            <h3>{{ mito.titulo }}</h3>
+            <a href="{% url 'mitologia:detalle_mito' mito.id %}">Leer</a>
+        </div>
+        {% empty %}
+        <p>No hay mitos registrados.</p>
+        {% endfor %}
+    </div>
+    
+    <h2>Rituales</h2>
+    <div class="rituales">
+        {% for ritual in rituales %}
+        <div class="ritual-card">
+            <h3>{{ ritual.nombre }}</h3>
+            <a href="{% url 'mitologia:detalle_ritual' ritual.id %}">Ver</a>
+        </div>
+        {% empty %}
+        <p>No hay rituales registrados.</p>
+        {% endfor %}
+    </div>
+    
+    <a href="{% url 'mitologia:deidades' %}">Volver a Deidades</a>
+</div>
+{% endblock %}

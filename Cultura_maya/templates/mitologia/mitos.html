@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}Mitos - Mitología Maya{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Mitos Mayas</h1>
+    
+    <div class="mitos">
+        {% for mito in mitos %}
+        <div class="mito-card">
+            <h2>{{ mito.titulo }}</h2>
+            <p><strong>Tema:</strong> {{ mito.get_tema_display }}</p>
+            <p>{{ mito.narrativa|truncatewords:30 }}</p>
+            <p><strong>Deidades:</strong> 
+                {% for deidad in mito.deidades_involucradas.all %}
+                    {{ deidad.nombre }}{% if not forloop.last %}, {% endif %}
+                {% endfor %}
+            </p>
+            <a href="{% url 'mitologia:detalle_mito' mito.id %}">Leer completo</a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

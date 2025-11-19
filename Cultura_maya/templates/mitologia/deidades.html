@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}Deidades - Mitología Maya{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Deidades Mayas</h1>
+    
+    <div class="deidades">
+        {% for deidad in deidades %}
+        <div class="deidad-card">
+            <h2>{{ deidad.nombre }}</h2>
+            {% if deidad.nombre_alternativo %}
+            <p><strong>Nombre alternativo:</strong> {{ deidad.nombre_alternativo }}</p>
+            {% endif %}
+            <p><strong>Dominio:</strong> {{ deidad.dominio }}</p>
+            <p>{{ deidad.descripcion|truncatewords:20 }}</p>
+            <a href="{% url 'mitologia:detalle_deidad' deidad.id %}">Ver detalles</a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ mito.titulo }} - Mitología{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>{{ mito.titulo }}</h1>
+    
+    <p><strong>Tema:</strong> {{ mito.get_tema_display }}</p>
+    
+    <h2>Narrativa</h2>
+    <p>{{ mito.narrativa }}</p>
+    
+    <h2>Deidades Involucradas</h2>
+    <ul>
+        {% for deidad in mito.deidades_involucradas.all %}
+        <li><a href="{% url 'mitologia:detalle_deidad' deidad.id %}">{{ deidad.nombre }}</a></li>
+        {% endfor %}
+    </ul>
+    
+    <a href="{% url 'mitologia:mitos' %}">Volver a Mitos</a>
+</div>
+{% endblock %}

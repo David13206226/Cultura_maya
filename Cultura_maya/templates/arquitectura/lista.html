@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}Arquitectura - Cultura Maya{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Arquitectura Maya</h1>
+    
+    <div class="estructuras">
+        {% for estructura in estructuras %}
+        <div class="estructura-card">
+            <h2>{{ estructura.nombre }}</h2>
+            <p><strong>Tipo:</strong> {{ estructura.get_tipo_display }}</p>
+            <p><strong>Ubicación:</strong> {{ estructura.ubicacion }}</p>
+            <p><strong>Fecha de Construcción:</strong> {{ estructura.fecha_construccion }}</p>
+            {% if estructura.altura %}
+            <p><strong>Altura:</strong> {{ estructura.altura }} m</p>
+            {% endif %}
+            <p>{{ estructura.descripcion|truncatewords:20 }}</p>
+            <a href="{% url 'arquitectura:detalle' estructura.id %}">Ver detalles</a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
